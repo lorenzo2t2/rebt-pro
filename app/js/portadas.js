@@ -96,6 +96,39 @@
       <h2>Secciones</h2>
       <div class="pc-list">${Object.entries(c.HUBS).map(([k, h]) => `<a href="#/${k}"><span class="ti">${c.ic(h.i)}</span><div><b>${h.t}</b><span>${h.d}</span></div><i>›</i></a>`).join('')}</div>
       <h2>Favoritos y recientes</h2>${favs(c)}${foot}</div>`;
+    },
+    /* D · Obra: botones enormes, alto contraste y pocas palabras, para usar con guantes o a pleno sol */
+    obra(c) {
+      const { p, s } = c;
+      const B = [['#/calc/seccion', 'cable', 'Sección de cables'], ['#/rebt', 'book', 'REBT oficial'], ['#/guia', 'search', 'Guía REBT'], ['#/protecciones', 'check', 'Protecciones'], ['#/esquemas', 'schema', 'Esquemas'], ['#/obras', 'house', 'Obras y clientes'], ['#/presupuesto', 'calc', 'Presupuestos'], ['#/utiles', 'tools', 'Utilidades']];
+      return `<div class="pd">
+      <div class="pd-search">${search(c)}</div>
+      <div class="pd-grid">${B.map(x => `<a href="${x[0]}">${c.ic(x[1])}<b>${x[2]}</b></a>`).join('')}</div>
+      <a class="pd-wide" href="#/test/diario">${c.ic('check')}<b>Repaso diario</b><span>${repaso(c)}</span></a>
+      <p class="pd-line"><b>Temario</b> ${p.done} de ${p.total} · <b>Preguntas</b> ${s.vistas} de ${s.total}${s.ok + s.ko ? ' · <b>Aciertos</b> ' + s.pct + ' %' : ''}</p>
+      <h2>Todas las secciones</h2>
+      <div class="pd-list">${Object.entries(c.HUBS).map(([k, h]) => `<a href="#/${k}">${c.ic(h.i)}<span><b>${h.t}</b>${h.d}</span></a>`).join('')}</div>${foot}</div>`;
+    },
+    /* E · Cuaderno: hoja cuadriculada centrada en lo que toca estudiar hoy */
+    cuaderno(c) {
+      const { p, s, last, siguiente } = c;
+      const fecha = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+      const hecho = c.diarioHecho();
+      const todo = (ok, html) => `<li class="${ok ? 'ok' : ''}"><i aria-hidden="true">${ok ? '✓' : ''}</i><div>${html}</div></li>`;
+      return `<div class="pe">
+      <p class="pe-fecha">${fecha}</p><h1>Hoy toca</h1>
+      <ul class="pe-todo">
+        ${todo(hecho, `<a href="#/test/diario"><b>Repaso diario</b></a><span>${repaso(c)}</span>`)}
+        ${siguiente ? todo(false, `<a href="#/ficha/${siguiente.id}"><b>${esc(siguiente.itc)} · ${esc(siguiente.titulo)}</b></a><span>Siguiente tema sin marcar como estudiado</span>`) : todo(true, '<b>Has marcado todo el temario como estudiado</b>')}
+        ${todo(false, '<a href="#/test/simulacro"><b>Hacer un simulacro</b></a><span>' + (last ? 'Último: ' + c.fmt(last.nota, 1) + ' sobre 10' : 'Todavía no has hecho ninguno') + '</span>')}
+      </ul>
+      <div class="pe-sheet"><h2>Cómo vas</h2>
+        <p>Temario <b>${p.done} de ${p.total}</b><span class="bar"><i style="width:${pct(p.done, p.total)}%"></i></span></p>
+        <p>Preguntas vistas <b>${s.vistas} de ${s.total}</b><span class="bar"><i style="width:${pct(s.vistas, s.total)}%"></i></span></p>
+        <p>Aciertos <b>${s.ok + s.ko ? s.pct + ' %' : 'sin datos'}</b><span class="bar"><i style="width:${s.pct}%"></i></span></p></div>
+      <div class="pe-sheet"><h2>Buscar en el REBT</h2>${search(c)}${chips()}</div>
+      <h2>Mis herramientas</h2>
+      <div class="pe-tools">${QUICK.map(q => `<a href="${q[0]}">${c.ic(q[1])}<span><b>${q[2]}</b>${q[3]}</span></a>`).join('')}</div>${foot}</div>`;
     }
   };
 })();

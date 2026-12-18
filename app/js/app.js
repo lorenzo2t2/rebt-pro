@@ -96,7 +96,15 @@
     lista.forEach(t => { t.nodeValue = t.nodeValue.replace(EMO, ''); });
     limpiando = false;
   };
-  new MutationObserver(() => limpiar(view)).observe(view, { childList: true, subtree: true, characterData: true });
+  /* Accesibilidad: todo campo de formulario debe tener nombre accesible */
+  const etiquetar = () => {
+    view.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea').forEach(i => {
+      if (i.getAttribute('aria-label') || i.getAttribute('aria-labelledby') || i.title || i.closest('label') || (i.id && view.querySelector('label[for="' + i.id + '"]'))) return;
+      const l = i.parentElement && i.parentElement.querySelector(':scope > label:not([for])');
+      if (l && i.id) l.htmlFor = i.id; else i.setAttribute('aria-label', i.placeholder || (l && l.textContent.trim()) || 'Campo');
+    });
+  };
+  new MutationObserver(() => { limpiar(view); etiquetar(); }).observe(view, { childList: true, subtree: true, characterData: true });
 
   const routes = [];
   const route = (re, fn) => routes.push([re, fn]);
@@ -159,7 +167,8 @@
     const estP = store.get('estilo', 'futurista');
     const alt = window.PORTADA && window.PORTADA[estP];
     if (alt) {
-      view.innerHTML = alt({ p, s, last, ic, fmt, store, HUBS, rachaDiaria, diarioHecho });
+      const hechas = store.get('estudiadas', {});
+      view.innerHTML = alt({ p, s, last, ic, fmt, store, HUBS, rachaDiaria, diarioHecho, siguiente: allFichas().find(f => !hechas[f.id]) });
       $$('.pc-chip').forEach(b => b.onclick = () => { try { sessionStorage.setItem('rebt.gq', b.dataset.q); } catch (x) { } location.hash = '#/guia'; });
     } else view.innerHTML = `
     <div class="top">
@@ -229,7 +238,7 @@
     const done = store.get('estudiadas', {});
     const rel = QS.filter(q => q.r && f.itc && f.itc.split(/\s*[\/+]\s*|\s+a\s+/).some(p => /ITC-BT-\d+/.test(p) && q.r.includes(p.replace('ITC-BT-', '').trim()) ));
     view.innerHTML = `<p><a href="#/temario">← Temario</a></p>
-    <div class="ficha"><span class="tag itc">${esc(f.itc)}</span><span class="tag" style="color:${f.unidad.color}">${esc(f.unidad.titulo)}</span>
+    <div class="ficha"><span class="tag itc">${esc(f.itc)}</span><span class="tag" style="color:color-mix(in srgb,${f.unidad.color} 55%,var(--text))">${esc(f.unidad.titulo)}</span>
     <h1 style="margin-top:8px">${esc(f.titulo)}</h1>
     <ul>${f.puntos.map(p => `<li>${p}</li>`).join('')}</ul>
     ${f.tabla ? `<div class="tw"><table><thead><tr>${f.tabla.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.tabla.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}

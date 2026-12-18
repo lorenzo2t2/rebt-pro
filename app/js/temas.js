@@ -8,6 +8,8 @@
     { id: 'control', t: 'Control (opción A)', d: 'Denso y técnico: etiquetas en monoespaciada, cifras alineadas y mucha información a la vista.', pv: { ac: '#f59e0b', r: 6, mono: 1 }, modo: 'dark' },
     { id: 'consola', t: 'Consola (opción B)', d: 'Plano de ingeniería: rejilla fina, bordes cian y estética de panel de instrumentos.', pv: { ac: '#22d3ee', r: 0, grid: 1, mono: 1, black: 1 }, modo: 'dark' },
     { id: 'limpia', t: 'Limpia (opción C)', d: 'Amplia y tranquila: esquinas redondeadas, menú con el activo en azul y más aire.', pv: { ac: '#2563eb', r: 12 }, modo: 'light' },
+    { id: 'obra', t: 'Obra', d: 'Negro y amarillo de señalización, botones enormes y mucho contraste: para usar con guantes o a pleno sol.', pv: { ac: '#facc15', r: 6, col: { d: ['#0a0a0a', '#171717', '#444'], l: ['#fafafa', '#fff', '#111'] } }, modo: 'dark' },
+    { id: 'cuaderno', t: 'Cuaderno', d: 'Hoja cuadriculada con tinta azul y margen rojo. La portada te dice qué toca estudiar hoy.', pv: { ac: '#1e3a8a', r: 3, grid: 1, col: { d: ['#0f1b2d', '#162640', '#2c4468'], l: ['#f6f8fc', '#fff', '#cbd5e1'] } }, modo: 'light' },
     { id: 'sobrio', t: 'Sobrio', d: 'Plano y limpio: sin efectos ni animaciones, máxima legibilidad y menos consumo de batería.' },
   ];
   const MODOS = [{ id: 'dark', t: 'Oscuro' }, { id: 'light', t: 'Claro' }];
@@ -15,7 +17,8 @@
     const dk = modo === 'dark';
     const E = ESTILOS.find(x => x.id === id);
     if (E && E.pv) {
-      const bg = E.pv.black ? (dk ? '#04080b' : '#f4f6fa') : (dk ? '#10141b' : '#f7f8fb'), pn = E.pv.black ? (dk ? '#09131a' : '#fff') : (dk ? '#1a2029' : '#fff'), bd = E.pv.black ? (dk ? '#143441' : '#d6dce6') : (dk ? '#323c4a' : '#e3e8f0'), tx = dk ? '#cfd8e6' : '#27324a';
+      const K = E.pv.col && E.pv.col[dk ? 'd' : 'l'];
+      const bg = K ? K[0] : E.pv.black ? (dk ? '#04080b' : '#f4f6fa') : (dk ? '#10141b' : '#f7f8fb'), pn = K ? K[1] : E.pv.black ? (dk ? '#09131a' : '#fff') : (dk ? '#1a2029' : '#fff'), bd = K ? K[2] : E.pv.black ? (dk ? '#143441' : '#d6dce6') : (dk ? '#323c4a' : '#e3e8f0'), tx = dk ? '#cfd8e6' : '#27324a';
       const grid = E.pv.grid && dk ? 'background-image:linear-gradient(rgba(51,65,85,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(51,65,85,.35) 1px,transparent 1px);background-size:10px 10px;' : '';
       const blk = `background:${pn};border:1px solid ${bd};border-radius:${E.pv.r}px;`;
       return `<div style="background:${bg};${grid}border-radius:10px;padding:12px;height:124px;display:grid;gap:8px;grid-template-columns:44px 1fr;border:1px solid ${bd}">

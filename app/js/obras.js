@@ -58,7 +58,7 @@
       ${['docs', 'pres'].map(k => { const [t, arr] = SRC[k]; const it = o[k].map(i => arr.find(y => y.id === i)).filter(Boolean); return it.length ? `<h2>${t}</h2><ul>${it.map(x => `<li>${esc(x.nombre)}</li>`).join('')}</ul>` : ''; }).join('')}
       ${esq.length ? `<h2>Esquemas</h2>${esq.map(m => `<div style="page-break-inside:avoid"><h3>${esc(m.nombre)}</h3><div style="max-width:100%">${window.REBTEsqSVG ? window.REBTEsqSVG(m).replace(/ width="\d+" height="\d+"/, ' style="width:100%;height:auto"') : ''}</div></div>`).join('')}` : ''}
       ${o.fotos.length ? `<h2>Fotos</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${o.fotos.map(f => `<figure style="margin:0;page-break-inside:avoid"><img src="${f.d}" style="width:100%" alt=""><figcaption>${esc(f.n || '')}</figcaption></figure>`).join('')}</div>` : ''}
-      ${o.firma ? `<h2>Conformidad del cliente</h2><img src="${o.firma}" alt="Firma" style="max-width:300px;background:#fff"><p>${esc(o.firmante || '')} · ${esc(o.firmaFecha || '')}</p>` : ''}`;
+      ${o.firma && /^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(o.firma) ? `<h2>Conformidad del cliente</h2><img src="${o.firma}" alt="Firma" style="max-width:300px;background:#fff"><p>${esc(o.firmante || '')} · ${esc(o.firmaFecha || '')}</p>` : ''}`;
     }
     function bind() {
       [['o_n', 'nombre'], ['o_c', 'cliente'], ['o_t', 'tel'], ['o_d', 'dir'], ['o_no', 'notas']].forEach(([i, k]) => $('#' + i).oninput = e => { o[k] = e.target.value; save(); });
