@@ -7,7 +7,7 @@
     view.innerHTML = `<h1>Acceso a instalador y examen</h1>
     <p class="lead">Cómo se obtiene hoy la habilitación de instalador en baja tensión, qué papel tiene una academia como MasterD y qué conviene preguntar antes de presentarse. Solo incluyo lo que he podido comprobar en fuentes; lo demás lo marco como pendiente de confirmar.</p>
 
-    <div class="card"><h3>⚠️ Lo más importante</h3>
+    <div class="card"><h2 class="hc">Lo más importante</h2>
       <p>Según la <b>Comunidad de Madrid</b>, desde mediados de 2010 <b>ya no se accede a la profesión mediante un examen de la Administración</b>: hay que acreditar una de las vías de abajo. El «examen» actual lo organiza quien certifica o forma, no un tribunal de Industria. <span class="badge">Otras comunidades pueden diferir: confírmalo en la tuya.</span></p></div>
 
     <h2>Vías para acreditar la cualificación (ITC-BT-03)</h2>

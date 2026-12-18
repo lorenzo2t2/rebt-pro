@@ -1,4 +1,4 @@
-# Auditoría de Elec-LoM (v1.17.0)
+# Auditoría de Elec-LoM (v1.17.1)
 
 Fecha: 18-12-2026. Se revisó la app en el navegador de pruebas (escritorio 1280 px y móvil 375 px), con los siete estilos y los dos modos.
 
@@ -23,12 +23,19 @@ Fecha: 18-12-2026. Se revisó la app en el navegador de pruebas (escritorio 1280
 4. Contraste: botón principal de Sobrio y de Futurista, etiqueta de unidad en modo claro, color de las notas verdes, texto secundario del menú en todos los estilos, acento del modo claro.
 5. Firma del cliente: se valida el formato antes de mostrarla.
 
-## No verificado o pendiente
+## Pendientes cerrados en v1.17.1
 
-- **Service worker:** el navegador de pruebas muestra "unknown error when fetching the script" al registrarlo. `sw.js` se sirve bien (200), así que parece una limitación de ese navegador. No se ha comprobado en Chrome ni en el APK.
-- **Encabezados:** corregido el salto de h1 a h3 en las fichas del temario y en Motores. Queda uno en la página "Acceso a instalador y examen" (una tarjeta con h3 antes del primer h2).
-- **Contenido normativo:** no se ha vuelto a revisar en esta auditoría. La revisión contra el texto del BOE se hizo antes (versión consolidada con última modificación 3-9-2025).
-- **APK y escritorio:** no se han probado en esta auditoría.
+- **Encabezados:** ya no hay saltos de nivel en ninguna ruta (los que quedaban se anuncian con `aria-level` sin cambiar el aspecto).
+- **Contenido normativo:** las 52 ITC citadas existen en el texto del BOE y las cifras de los esquemas nuevos (locales de contadores, alumbrado exterior, piscinas, derivación individual, previsión de cargas, motores, tensiones de impulso, tierra, volúmenes del baño) coinciden con `rebt.txt`. Los datos del temario no han cambiado desde la revisión de v1.12.5.
+- **APK:** recompilado (v1.17.1, firmado, 65 archivos, todas las referencias de `index.html` presentes). No se pudo ejecutar: el emulador no arranca en este PC por falta de aceleración de hardware.
+- **App de escritorio:** reconstruida; el ejecutable arranca y carga la app.
+- **Service worker:** el navegador del panel rechaza hasta un service worker de una línea, así que no es un fallo de `sw.js`. Se comprobó con una simulación en Node: instala 64 archivos, ninguno falta en disco, y registra install, activate y fetch.
+
+## Sigue sin verificar
+
+- La APK no se ha ejecutado en un móvil ni emulador.
+- El service worker no se ha ejecutado en un Chrome real (solo la simulación).
+- Las cifras con origen en normas UNE (no en el REBT) siguen señaladas como tales en la app, pero no se pueden contrastar con el BOE.
 
 ## Añadido en v1.17.0
 

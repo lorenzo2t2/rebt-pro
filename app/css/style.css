@@ -748,3 +748,7 @@ div.pa-box{display:block}
 .tv-f a.ok dd:last-child{color:var(--ok)}.tv-f a:hover{background:var(--panel2)}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Título de tarjeta con nivel h2 pero aspecto de h3 */
+h2.hc{display:block;font-family:inherit;font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--text);margin:0 0 6px}
+h2.hc::after{display:none}

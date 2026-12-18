@@ -1,9 +1,9 @@
 {
- "version": "1.17.0",
+ "version": "1.17.1",
  "minApk": 4,
  "files": {
   "apple-touch-icon.png": "aa69b88802e7",
-  "css/style.css": "0976fe729a15",
+  "css/style.css": "83353fe18f38",
   "data/rebt.txt": "d1ef5d28541f",
   "icon-192.png": "00ec0fe72877",
   "icon-512.png": "0e3a1c0757a7",
@@ -33,9 +33,9 @@
   "img/guias/g27-f6-ducha-difusor-fijo.png": "99b7c65d9526",
   "img/guias/g27-f7-cabina.png": "982e6efec2ca",
   "index.html": "45f27fb303b0",
-  "js/acceso.js": "71931362913e",
+  "js/acceso.js": "640738104e2b",
   "js/andalucia.js": "ae5e8c3daac9",
-  "js/app.js": "03f1e4e32e73",
+  "js/app.js": "6df9997531a3",
   "js/calc.js": "fcfcb6ec82ce",
   "js/cuadros.js": "aa8e5f119dfc",
   "js/docgen.js": "e86fe737ba1b",

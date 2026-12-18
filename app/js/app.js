@@ -104,7 +104,16 @@
       if (l && i.id) l.htmlFor = i.id; else i.setAttribute('aria-label', i.placeholder || (l && l.textContent.trim()) || 'Campo');
     });
   };
-  new MutationObserver(() => { limpiar(view); etiquetar(); }).observe(view, { childList: true, subtree: true, characterData: true });
+  // Accesibilidad: si un encabezado salta de nivel (h1→h3), se anuncia con el nivel correcto sin cambiar su aspecto.
+  const niveles = () => {
+    let prev = 0;
+    view.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(h => {
+      let n = +h.tagName[1];
+      if (prev && n > prev + 1) { n = prev + 1; h.setAttribute('aria-level', n); } else if (h.hasAttribute('aria-level')) h.removeAttribute('aria-level');
+      prev = n;
+    });
+  };
+  new MutationObserver(() => { limpiar(view); etiquetar(); niveles(); }).observe(view, { childList: true, subtree: true, characterData: true });
 
   const routes = [];
   const route = (re, fn) => routes.push([re, fn]);
