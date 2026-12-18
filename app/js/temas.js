@@ -10,6 +10,7 @@
     { id: 'limpia', t: 'Limpia (opción C)', d: 'Amplia y tranquila: esquinas redondeadas, menú con el activo en azul y más aire.', pv: { ac: '#2563eb', r: 12 }, modo: 'light' },
     { id: 'obra', t: 'Obra', d: 'Negro y amarillo de señalización, botones enormes y mucho contraste: para usar con guantes o a pleno sol.', pv: { ac: '#facc15', r: 6, col: { d: ['#0a0a0a', '#171717', '#444'], l: ['#fafafa', '#fff', '#111'] } }, modo: 'dark' },
     { id: 'cuaderno', t: 'Cuaderno', d: 'Hoja cuadriculada con tinta azul y margen rojo. La portada te dice qué toca estudiar hoy.', pv: { ac: '#1e3a8a', r: 3, grid: 1, col: { d: ['#0f1b2d', '#162640', '#2c4468'], l: ['#f6f8fc', '#fff', '#cbd5e1'] } }, modo: 'light' },
+    { id: 'plano', t: 'Plano', d: 'Azul de plano técnico con líneas finas y cajetín de proyecto. Muy distinto al resto, para quien prefiere un aire de delineante.', pv: { ac: '#7dd3fc', r: 0, grid: 1, mono: 1, col: { d: ['#0a2540', '#0e3158', '#2f6aa3'], l: ['#f3f8ff', '#fff', '#7aa7d6'] } }, modo: 'dark' },
     { id: 'sobrio', t: 'Sobrio', d: 'Plano y limpio: sin efectos ni animaciones, máxima legibilidad y menos consumo de batería.' },
   ];
   const MODOS = [{ id: 'dark', t: 'Oscuro' }, { id: 'light', t: 'Claro' }];

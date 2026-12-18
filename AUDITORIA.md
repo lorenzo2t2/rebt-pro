@@ -1,4 +1,4 @@
-# Auditoría de Elec-LoM (v1.16.0)
+# Auditoría de Elec-LoM (v1.17.0)
 
 Fecha: 18-12-2026. Se revisó la app en el navegador de pruebas (escritorio 1280 px y móvil 375 px), con los siete estilos y los dos modos.
 
@@ -26,8 +26,13 @@ Fecha: 18-12-2026. Se revisó la app en el navegador de pruebas (escritorio 1280
 ## No verificado o pendiente
 
 - **Service worker:** el navegador de pruebas muestra "unknown error when fetching the script" al registrarlo. `sw.js` se sirve bien (200), así que parece una limitación de ese navegador. No se ha comprobado en Chrome ni en el APK.
-- **Encabezados:** en algunas fichas hay un salto de h1 a h3. No impide usar la app; es una mejora menor pendiente.
-- **Icono maskable:** usa la misma imagen que el icono normal, sin margen de seguridad. En algunos móviles puede verse recortado.
-- **Rendimiento:** los 30 scripts se cargan sin `defer`. Con la caché no se nota, pero la primera carga sin conexión previa es más lenta de lo necesario.
+- **Encabezados:** corregido el salto de h1 a h3 en las fichas del temario y en Motores. Queda uno en la página "Acceso a instalador y examen" (una tarjeta con h3 antes del primer h2).
 - **Contenido normativo:** no se ha vuelto a revisar en esta auditoría. La revisión contra el texto del BOE se hizo antes (versión consolidada con última modificación 3-9-2025).
 - **APK y escritorio:** no se han probado en esta auditoría.
+
+## Añadido en v1.17.0
+
+- Los 30 scripts se cargan con `defer` (comprobadas 33 rutas × 8 estilos, sin errores).
+- Icono maskable propio (`icon-maskable-512.png`) con margen de seguridad.
+- Encabezados corregidos en fichas y Motores; la portada Obra tiene h1 oculto.
+- Estilo nuevo Plano y temario con estructura propia en los ocho estilos.

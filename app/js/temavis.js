@@ -235,6 +235,6 @@
 
   window.TEMVIS = function (id) {
     const a = F[id];
-    return a && a.length ? `<section class="tvis"><h3>Esquemas y dibujos</h3>${a.join('')}</section>` : '';
+    return a && a.length ? `<section class="tvis"><h2>Esquemas y dibujos</h2>${a.join('')}</section>` : '';
   };
 })();

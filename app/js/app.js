@@ -211,11 +211,10 @@
     <details><summary>${esc(info.titulo)}</summary><div class="ficha"><ul>${info.puntos.map(p => `<li>${p}</li>`).join('')}</ul></div></details>
     <div class="row noprint" style="margin:14px 0"><input id="busca" placeholder="Buscar en todo el temario (ej. caída de tensión, IPX4, 30 mA)…" aria-label="Buscar"></div>
     <div id="res"></div>
-    ${T.map(u => {
-      const n = u.fichas.filter(f => done[f.id]).length;
-      return `<h2 style="border-left:5px solid ${u.color};padding-left:10px">${esc(u.titulo)} <span class="muted" style="font-size:14px;font-weight:600">${n}/${u.fichas.length}</span></h2>
+    ${(() => { const tv = window.TEMARIOV && window.TEMARIOV[store.get('estilo', 'futurista')]; if (tv) return tv({ T, done }); return T.map(u => {
+      const n = u.fichas.filter(f => done[f.id]).length;      return `<h2 style="border-left:5px solid ${u.color};padding-left:10px">${esc(u.titulo)} <span class="muted" style="font-size:14px;font-weight:600">${n}/${u.fichas.length}</span></h2>
       <div class="grid g2">${u.fichas.map(f => `<a class="card" href="#/ficha/${f.id}"><span class="tag itc">${esc(f.itc)}</span>${done[f.id] ? '<span class="tag" style="background:var(--okbg);color:var(--ok)">✓ estudiada</span>' : ''}<h3 style="margin-top:8px">${esc(f.titulo)}</h3></a>`).join('')}</div>`;
-    }).join('')}`;
+    }).join(''); })()}`;
     const b = $('#busca');
     b.oninput = () => {
       const q = b.value.trim().toLowerCase();

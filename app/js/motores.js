@@ -136,7 +136,7 @@
     return `<div class="result"><div class="big">${fmt(m.In)} A</div><p class="muted">Intensidad nominal estimada por fase</p>
       <div class="kv"><div><b>Pot. absorbida</b><span>${fmt(m.Pabs)} kW</span></div><div><b>Corriente de arranque</b><span>${fmt(m.Iarranque)} A</span></div><div><b>Conductor (125 %${extra.length ? ' + resto' : ''})</b><span>${fmt(Idim)} A</span></div>${sec.solucion ? `<div><b>Sección (Cu)</b><span>${sec.solucion.S} mm²</span></div><div><b>Caída de tensión</b><span>${fmt(sec.solucion.dUp, 2)} %</span></div>` : ''}</div>
       ${lim == null ? '' : `<div class="note ${v.iaIn <= lim ? 'ok' : 'bad'}">${v.iaIn <= lim ? '✔' : '✖'} Ia/In = ${v.iaIn} ${v.iaIn <= lim ? 'cumple' : 'supera'} el máximo ${lim} de la ITC-BT-47 para esta potencia${v.iaIn <= lim ? '' : '. Usa estrella-triángulo, arrancador estático o variador.'}</div>`}</div>
-      <h3>Aparamenta orientativa</h3><div class="grid g2">
+      <h2>Aparamenta orientativa</h2><div class="grid g2">
       ${s('Fusibles', aM ? `aM de calibre ≥ ${aM} A (o gG de calibre algo mayor). Selecciona según catálogo y curva de arranque.` : 'La intensidad supera los calibres habituales; consulta catálogo.')}
       ${s('Relé térmico / guardamotor', `Regulable, con ${fmt(m.In)} A dentro del rango; ajustar a la intensidad de placa. Debe cubrir la falta de fase (ITC-BT-47, apdo. 4).`)}
       ${s('Contactor', `Categoría AC-3 con intensidad asignada ≥ ${fmt(m.In)} A.`)}
@@ -186,7 +186,7 @@
     };
     $('#mp').innerHTML = `<p>La placa de bornas de un motor trifásico tiene seis bornas. Los puentes deciden si los bobinados quedan en <b>estrella</b> o en <b>triángulo</b>.</p>
       <div class="grid g2"><div class="card"><h3>Estrella (Y)</h3>${box('e')}<p>Un puente horizontal une W2, U2 y V2.</p></div><div class="card"><h3>Triángulo (Δ)</h3>${box('d')}<p>Tres puentes verticales: W2-U1, U2-V1, V2-W1.</p></div></div>
-      <h3>¿Cuál uso?</h3><div class="card"><p>Mira la placa: el motor indica dos tensiones, por ejemplo 400/690 V. La menor es la que soporta cada bobinado, la mayor la que soporta el motor conectado en estrella.</p>
+      <h2>¿Cuál uso?</h2><div class="card"><p>Mira la placa: el motor indica dos tensiones, por ejemplo 400/690 V. La menor es la que soporta cada bobinado, la mayor la que soporta el motor conectado en estrella.</p>
       <ul><li><b>Placa 230/400 V</b> en red de 400 V: conexión en <b>estrella</b>.</li><li><b>Placa 400/690 V</b> en red de 400 V: conexión en <b>triángulo</b> (y se puede arrancar en estrella-triángulo).</li></ul></div>
       <h3>Sentido de giro</h3><div class="card"><p>Para invertir el giro de un motor trifásico se permutan dos de las tres fases de alimentación.</p></div>
       <p class="muted mini">Disposición habitual de las bornas; comprueba siempre la placa y el esquema del fabricante.</p>`;

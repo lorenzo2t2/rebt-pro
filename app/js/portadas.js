@@ -101,7 +101,7 @@
     obra(c) {
       const { p, s } = c;
       const B = [['#/calc/seccion', 'cable', 'Sección de cables'], ['#/rebt', 'book', 'REBT oficial'], ['#/guia', 'search', 'Guía REBT'], ['#/protecciones', 'check', 'Protecciones'], ['#/esquemas', 'schema', 'Esquemas'], ['#/obras', 'house', 'Obras y clientes'], ['#/presupuesto', 'calc', 'Presupuestos'], ['#/utiles', 'tools', 'Utilidades']];
-      return `<div class="pd">
+      return `<div class="pd"><h1 class="sr">Elec-LoM</h1>
       <div class="pd-search">${search(c)}</div>
       <div class="pd-grid">${B.map(x => `<a href="${x[0]}">${c.ic(x[1])}<b>${x[2]}</b></a>`).join('')}</div>
       <a class="pd-wide" href="#/test/diario">${c.ic('check')}<b>Repaso diario</b><span>${repaso(c)}</span></a>
@@ -129,6 +129,26 @@
       <div class="pe-sheet"><h2>Buscar en el REBT</h2>${search(c)}${chips()}</div>
       <h2>Mis herramientas</h2>
       <div class="pe-tools">${QUICK.map(q => `<a href="${q[0]}">${c.ic(q[1])}<span><b>${q[2]}</b>${q[3]}</span></a>`).join('')}</div>${foot}</div>`;
+    },
+    /* F · Plano: cajetín de proyecto y herramientas como recuadros de plano */
+    plano(c) {
+      const { p, s } = c;
+      return `<div class="pf">
+      <div class="pf-sheet">
+        <div class="pf-title"><h1>Elec-LoM</h1><p>Herramienta para el instalador de baja tensión</p>${search(c)}</div>
+        <dl class="pf-block">
+          <div><dt>Reglamento</dt><dd>RD 842/2002</dd></div>
+          <div><dt>Tensión</dt><dd>230 V / 400 V</dd></div>
+          <div><dt>Temario</dt><dd>${p.done} de ${p.total}</dd></div>
+          <div><dt>Preguntas</dt><dd>${s.vistas} de ${s.total}</dd></div>
+          <div><dt>Racha</dt><dd>${c.rachaDiaria()} días</dd></div>
+        </dl>
+      </div>
+      ${chips()}
+      <h2>Herramientas</h2>
+      <div class="pf-grid">${QUICK.map(q => `<a href="${q[0]}"><span class="ti">${c.ic(q[1])}</span><b>${q[2]}</b><em>${q[3]}</em></a>`).join('')}<a href="#/test/diario"><span class="ti">${c.ic('check')}</span><b>Repaso diario</b><em>${repaso(c)}</em></a></div>
+      <h2>Secciones</h2>
+      <div class="pf-grid pf-sec">${Object.entries(c.HUBS).map(([k, h]) => `<a href="#/${k}"><span class="ti">${c.ic(h.i)}</span><b>${h.t}</b><em>${h.d}</em></a>`).join('')}</div>${foot}</div>`;
     }
   };
 })();
