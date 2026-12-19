@@ -7,8 +7,8 @@ android {
         applicationId = "es.rebtpro.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 7
-        versionName = "1.17.1"
+        versionCode = 8
+        versionName = "1.18.0"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
