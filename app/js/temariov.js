@@ -37,6 +37,20 @@
     /* F · Plano: fichas como recuadros con cajetín */
     plano({ T, done }) {
       return T.map(u => `<h2>${esc(u.titulo)}</h2><div class="tv-f">${u.fichas.map(f => `<a href="#/ficha/${f.id}" class="${ok(f, done) ? 'ok' : ''}"><b>${esc(f.titulo)}</b><dl><div><dt>Instrucción</dt><dd>${esc(f.itc)}</dd></div><div><dt>Estado</dt><dd>${ok(f, done) ? 'Estudiada' : 'Pendiente'}</dd></div></dl></a>`).join('')}</div>`).join('');
+    },
+    /* G · Aurora: tarjetas de cristal con anillo de avance por unidad */
+    aurora({ T, done }) {
+      return T.map(u => { const n = cnt(u, done), a = pct(n, u.fichas.length); return `<section class="tv-g"><header><span class="tv-ring" style="--a:${a}" aria-hidden="true"></span><h2>${esc(u.titulo)}</h2><small>${n} de ${u.fichas.length}</small></header>
+        <div>${u.fichas.map(f => `<a class="${ok(f, done) ? 'ok' : ''}" href="#/ficha/${f.id}"><b>${esc(f.titulo)}</b><em>${esc(f.itc)}${ok(f, done) ? ' · estudiada' : ''}</em></a>`).join('')}</div></section>`; }).join('');
+    },
+    /* H · Editorial: capítulos en columnas con numeración */
+    editorial({ T, done }) {
+      let k = 0;
+      return T.map((u, i) => `<section class="tv-h"><h2><span>Capítulo ${i + 1}</span>${esc(u.titulo)}</h2><ol>${u.fichas.map(f => `<li class="${ok(f, done) ? 'ok' : ''}" value="${++k}"><a href="#/ficha/${f.id}">${esc(f.titulo)}</a> <em>${esc(f.itc)}${ok(f, done) ? ' · leída' : ''}</em></li>`).join('')}</ol></section>`).join('');
+    },
+    /* I · Fósforo: listado tipo directorio */
+    fosforo({ T, done }) {
+      return `<pre class="tv-i-h" aria-hidden="true">C:\\TEMARIO&gt; DIR /S</pre>` + T.map(u => `<section class="tv-i"><h2>&lt;DIR&gt; ${esc(u.titulo)} <small>${cnt(u, done)}/${u.fichas.length}</small></h2><ul>${u.fichas.map(f => `<li><a href="#/ficha/${f.id}"><code>${ok(f, done) ? '[x]' : '[ ]'}</code><code>${esc(f.itc)}</code><span>${esc(f.titulo)}</span></a></li>`).join('')}</ul></section>`).join('');
     }
   };
 })();

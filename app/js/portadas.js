@@ -149,6 +149,61 @@
       <div class="pf-grid">${QUICK.map(q => `<a href="${q[0]}"><span class="ti">${c.ic(q[1])}</span><b>${q[2]}</b><em>${q[3]}</em></a>`).join('')}<a href="#/test/diario"><span class="ti">${c.ic('check')}</span><b>Repaso diario</b><em>${repaso(c)}</em></a></div>
       <h2>Secciones</h2>
       <div class="pf-grid pf-sec">${Object.entries(c.HUBS).map(([k, h]) => `<a href="#/${k}"><span class="ti">${c.ic(h.i)}</span><b>${h.t}</b><em>${h.d}</em></a>`).join('')}</div>${foot}</div>`;
+    },
+    /* G · Aurora: hero con anillo de progreso y herramientas en carrusel */
+    aurora(c) {
+      const { p, s, last, siguiente } = c;
+      const a = pct(p.done, p.total);
+      return `<div class="pg">
+      <section class="pg-hero">
+        <div class="pg-ring" style="--a:${a}" role="img" aria-label="Temario completado al ${a} por ciento"><b>${a}<small>%</small></b></div>
+        <div class="pg-txt"><span class="pg-k">Baja tensión · REBT</span><h1>Elec-LoM</h1>
+          <p>${siguiente ? `Siguiente tema: <a href="#/ficha/${siguiente.id}">${esc(siguiente.titulo)}</a>` : 'Has marcado todo el temario como estudiado.'}</p>${search(c)}</div>
+      </section>
+      <div class="pg-stats"><div><small>Temario</small><b>${p.done}/${p.total}</b></div><div><small>Preguntas</small><b>${s.vistas}/${s.total}</b></div><div><small>Aciertos</small><b>${s.ok + s.ko ? s.pct + ' %' : '—'}</b></div><div><small>Simulacro</small><b>${last ? c.fmt(last.nota, 1) + '/10' : '—'}</b></div></div>
+      ${chips()}
+      <h2>Herramientas</h2>
+      <div class="pg-rail">${QUICK.map(q => `<a href="${q[0]}"><span class="ti">${c.ic(q[1])}</span><b>${q[2]}</b><em>${q[3]}</em></a>`).join('')}<a href="#/test/diario"><span class="ti">${c.ic('check')}</span><b>Repaso diario</b><em>${repaso(c)}</em></a></div>
+      <h2>Secciones</h2>
+      <div class="pg-secs">${Object.entries(c.HUBS).map(([k, h]) => `<a href="#/${k}"><span class="ti">${c.ic(h.i)}</span><b>${h.t}</b><em>${h.d}</em></a>`).join('')}</div>${foot}</div>`;
+    },
+    /* H · Editorial: cabecera de periódico, noticia principal y columnas */
+    editorial(c) {
+      const { p, s, last, siguiente } = c;
+      const fecha = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      return `<div class="ph">
+      <header class="ph-mast"><span class="ph-fecha">${fecha}</span><h1>Elec-LoM</h1><span class="ph-lema">Diario del instalador de baja tensión</span></header>
+      <div class="ph-cols">
+        <article class="ph-lead">
+          <span class="ph-sec">Hoy en el temario</span>
+          ${siguiente ? `<h2><a href="#/ficha/${siguiente.id}">${esc(siguiente.titulo)}</a></h2><p>${esc(siguiente.itc)}. Es el siguiente tema que aún no has marcado como estudiado.</p>` : '<h2>Temario completo</h2><p>Has marcado todas las fichas como estudiadas. Repasa con el simulacro.</p>'}
+          ${search(c)}${chips()}
+        </article>
+        <aside class="ph-side">
+          <span class="ph-sec">Tus cifras</span>
+          <dl><div><dt>Temario</dt><dd>${p.done} de ${p.total}</dd></div><div><dt>Preguntas vistas</dt><dd>${s.vistas} de ${s.total}</dd></div><div><dt>Aciertos</dt><dd>${s.ok + s.ko ? s.pct + ' %' : '—'}</dd></div><div><dt>Último simulacro</dt><dd>${last ? c.fmt(last.nota, 1) + '/10' : '—'}</dd></div><div><dt>Racha diaria</dt><dd>${c.rachaDiaria()} días</dd></div></dl>
+          <a class="ph-rep" href="#/test/diario">Repaso diario</a><small>${repaso(c)}</small>
+        </aside>
+      </div>
+      <span class="ph-sec">Índice de herramientas</span>
+      <ul class="ph-idx">${QUICK.map(q => `<li><a href="${q[0]}"><b>${q[2]}</b><i></i><em>${q[3]}</em></a></li>`).join('')}</ul>
+      <span class="ph-sec">Secciones</span>
+      <div class="ph-secs">${Object.entries(c.HUBS).map(([k, h]) => `<a href="#/${k}"><b>${h.t}</b><em>${h.d}</em></a>`).join('')}</div>${foot}</div>`;
+    },
+    /* I · Fósforo: terminal retro con menú numerado */
+    fosforo(c) {
+      const { p, s, last } = c;
+      const bar = (a, b) => { const n = Math.round(pct(a, b) / 5); return '[' + '█'.repeat(n) + '░'.repeat(20 - n) + '] ' + pct(a, b) + '%'; };
+      const items = QUICK.map(q => [q[0], q[2], q[3]]).concat([['#/test/diario', 'Repaso diario', repaso(c)]]);
+      const secs = Object.entries(c.HUBS).map(([k, h]) => ['#/' + k, h.t, h.d]);
+      const li = (a, i) => `<li><a href="${a[0]}"><span>${String(i + 1).padStart(2, '0')}</span><b>${a[1]}</b><em>${a[2]}</em></a></li>`;
+      return `<div class="pi">
+      <pre class="pi-banner" aria-hidden="true">ELEC-LoM  ·  REBT RD 842/2002  ·  230/400 V</pre>
+      <h1>Elec-LoM <span class="pi-cur" aria-hidden="true">_</span></h1>
+      <div class="pi-stat"><div><span>TEMARIO</span><code>${bar(p.done, p.total)}</code> ${p.done}/${p.total}</div><div><span>PREGUNTAS</span><code>${bar(s.vistas, s.total)}</code> ${s.vistas}/${s.total}</div><div><span>ACIERTOS</span><code>${s.ok + s.ko ? s.pct + ' %' : 'sin datos'}</code></div><div><span>SIMULACRO</span><code>${last ? c.fmt(last.nota, 1) + '/10' : 'sin datos'}</code></div></div>
+      ${search(c)}${chips()}
+      <h2>&gt; HERRAMIENTAS</h2><ol class="pi-menu">${items.map(li).join('')}</ol>
+      <h2>&gt; SECCIONES</h2><ol class="pi-menu">${secs.map(li).join('')}</ol>${foot}</div>`;
     }
   };
 })();

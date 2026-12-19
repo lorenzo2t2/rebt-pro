@@ -43,3 +43,7 @@ Fecha: 18-12-2026. Se revisó la app en el navegador de pruebas (escritorio 1280
 - Icono maskable propio (`icon-maskable-512.png`) con margen de seguridad.
 - Encabezados corregidos en fichas y Motores; la portada Obra tiene h1 oculto.
 - Estilo nuevo Plano y temario con estructura propia en los ocho estilos.
+
+## v1.18.0
+
+- Tres estilos nuevos: Aurora (cristal y degradados), Editorial (periódico con serifa) y Fósforo (terminal verde). Cada uno con portada y temario propios. Comprobados en escritorio y móvil, modo oscuro y claro, sin errores ni desbordes.
